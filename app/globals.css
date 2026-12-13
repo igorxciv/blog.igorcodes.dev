@@ -342,6 +342,8 @@ h3 {
 
 /* No footer: the page simply ends with room below the last line. */
 main {
+  /* Keep the post header's dot grid from widening the reading viewport. */
+  overflow-x: clip;
   padding-block-end: clamp(5rem, 12vw, 8rem);
 }
 

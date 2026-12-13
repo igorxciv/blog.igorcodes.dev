@@ -29,6 +29,7 @@ import {
   Takeaway,
 } from "@/components/mdx/mdx-reading-aids";
 import { createPostImageComponent } from "@/components/mdx/post-image";
+import { Visualization } from "@/components/mdx/visualizations/visualization";
 import { slugifyHeading } from "@/lib/writing";
 
 const StateMachinePlayground = dynamic(() =>
@@ -151,6 +152,7 @@ export const mdxComponents: MDXComponents = {
   TableBlock,
   WorkflowStepsBlock,
   StateMachinePlayground,
+  Visualization,
   KeyPoints,
   PullQuote,
   Takeaway,

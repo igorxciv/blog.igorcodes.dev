@@ -1,0 +1,245 @@
+.figure {
+  container-type: inline-size;
+}
+
+.panel {
+  --inset: clamp(0.625rem, 4cqi, 1.5rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 0 var(--inset) 0.75rem;
+  background: var(--surface);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+
+.heading,
+.row,
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+}
+
+.heading {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 1.0625rem;
+}
+
+.buttons {
+  justify-content: center;
+}
+
+.panel button {
+  font-size: 0.9375rem;
+  min-height: 2.75rem;
+  padding-inline: clamp(0.5rem, 2cqi, 1rem);
+  color: var(--text);
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+}
+
+.panel button:hover {
+  background: var(--surface-raised);
+  border-color: var(--line-strong);
+}
+
+.heading button,
+.buttons button:first-child:not([aria-pressed]),
+.buttons button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.heading button {
+  min-width: 5.75rem;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  height: clamp(19rem, 58cqi, 23rem);
+  margin-inline: calc(-1 * var(--inset));
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+  font-family: var(--font-dank-mono), monospace;
+  font-size: clamp(0.75rem, 3.65cqi, 1.0625rem);
+}
+
+.plane {
+  position: relative;
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  width: min(84%, 32rem);
+  height: 85%;
+  transform: translateY(0.875rem) rotateX(32deg) rotateZ(-8deg);
+  transform-style: preserve-3d;
+}
+
+.boundary {
+  position: absolute;
+  inset: 0 0 auto;
+  border: 1px dashed var(--muted);
+  background: var(--surface-raised);
+  border-radius: var(--radius);
+}
+
+.boundary span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  padding-inline: 0.5em;
+  background: var(--surface-raised);
+  color: var(--muted);
+}
+
+.track {
+  position: absolute;
+  top: 0;
+  left: 25%;
+  width: 2px;
+  background: var(--line-strong);
+  transform: translateZ(1px);
+}
+
+.track[data-task="job"] {
+  left: 75%;
+}
+
+.track span {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  transform: translateX(-50%);
+  color: var(--text-strong);
+}
+
+.block {
+  --lift: 0.625rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  width: 89%;
+  height: 58%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--faint);
+  border-radius: 0.25rem;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--lift));
+  box-shadow: 0 0.5rem 0.75rem rgb(0 0 0 / 0.16);
+}
+
+.short {
+  display: none;
+}
+
+.index {
+  color: var(--muted);
+}
+
+.block[data-active="true"] .index {
+  color: inherit;
+}
+
+.block::after {
+  content: "";
+  position: absolute;
+  inset: 100% -1px auto;
+  height: var(--lift);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  background: var(--line-strong);
+  border-radius: 0 0 0.25rem 0.25rem;
+}
+
+.block[data-active="true"] {
+  --lift: 1.5rem;
+  border-color: var(--accent);
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.block[data-active="true"]::after {
+  background: var(--accent-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .block {
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .block::after {
+    transition: height 220ms var(--ease-out);
+  }
+}
+
+.readout {
+  border-top: 1px solid var(--line-strong);
+}
+
+.readout samp {
+  color: var(--text-strong);
+}
+
+.details {
+  min-height: 3.25rem;
+  color: var(--muted);
+}
+
+@container (width < 34rem) {
+  .short {
+    display: inline;
+  }
+
+  .full {
+    display: none;
+  }
+
+  .stage {
+    font-size: clamp(0.875rem, 4.6cqi, 1.0625rem);
+  }
+
+  .plane {
+    width: 90%;
+    transform: translateY(0.875rem) rotateX(26deg) rotateZ(-3deg);
+  }
+
+  .block {
+    width: 90%;
+    font-size: min(1rem, 4.55cqi);
+  }
+}
+
+@container (width < 23rem) {
+  .panel,
+  .panel button {
+    font-size: 0.875rem;
+  }
+
+  .details {
+    min-height: 4rem;
+  }
+}
+
+@media (scripting: none), print {
+  .heading button {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .block[data-active="true"],
+  .buttons button[aria-pressed="true"] {
+    outline: 3px solid Highlight;
+  }
+}

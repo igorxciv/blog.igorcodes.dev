@@ -51,9 +51,10 @@ Use headings when a reader might want to find their way back to a particular
 part. CSS numbers them automatically. Keep lists for things a reader will
 actually work through or compare.
 
-Start with plain Markdown. Every component in the `write-post` catalog is
-optional. If a diagram or checklist does a job better than the paragraph,
-replace the paragraph. A long reference post might warrant a summary.
+Start with plain Markdown and [plan a visual explanation](visualization-guide.md).
+Most technical posts should show the hardest relationship beside the example.
+Leave room for the reader to guess before revealing the answer. Keep the
+argument clear for someone reading in a feed.
 An essay can end on the last decision, a result or a question left open.
 Stop when another paragraph would repeat the point.
 

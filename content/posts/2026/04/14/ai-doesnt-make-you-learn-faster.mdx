@@ -53,6 +53,12 @@ async def main():
     print("done")
 ```
 
+<Visualization scene="async-execution" title="The two print orders">
+
+Inside the block, `main` prints `done` before it waits. Outside, it has to wait for `job` to print `working` first.
+
+</Visualization>
+
 Now suppose my guess was "either line could print first, it's a race." I could make exactly that edit, run the program, get the output I wanted and go on believing the original had a race in it. Even the explanation "the nursery waits for its children" would fit my theory just fine.
 
 That's what bothers me about asking a model to fix the code straight away. I get a perfectly good patch and my brain gets its tiny productivity cookie. The one thing I'd want a tutor to correct is still sitting in my head, and I haven't told the tutor about it.

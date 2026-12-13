@@ -12,15 +12,10 @@ import {
 import { parsePostFile } from "@/lib/server/posts/parser";
 import { type PostContent, type PostSummary } from "@/lib/types/posts";
 
-// Each query has one implementation (compute*) wrapped once by unstable_cache.
-// In dev we bypass the cache so draft/content edits show without a rebuild; in
-// production the cached variant is used. This avoids the previous copy-pasted
-// cached/uncached pairs that could silently drift apart.
-const shouldBypassCache = process.env.NODE_ENV !== "production";
-
-// Scope the Vercel Data Cache to the current deployment so cached post content
-// does not persist across deployments and serve stale content.
-const deployId = process.env.VERCEL_GIT_COMMIT_SHA ?? "dev";
+// Local production builds share the data cache across edits. Only reuse
+// parsed MDX when the deployment supplies a commit-specific cache key.
+const deployId = process.env.VERCEL_GIT_COMMIT_SHA ?? "";
+const shouldBypassCache = process.env.NODE_ENV !== "production" || !deployId;
 
 async function computeAllPostContent(): Promise<PostContent[]> {
   const files = await discoverPostFiles();

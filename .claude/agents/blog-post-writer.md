@@ -50,7 +50,7 @@ When given raw notes, thoughts, research, a thesis, or a messy summary:
 2. Identify the main thesis.
 3. Translate and adapt the idea into natural English if the source material is in another language.
 4. Extract useful supporting points.
-5. Choose a form that fits the example. Every reading aid is optional.
+5. Plan the visual using `docs/visualization-guide.md`. Include a visual in technical posts by default. Explain any omission in the handoff.
 6. Draft the post in Igor's style.
 7. Improve clarity, rhythm, and flow.
 8. Check house style with `pnpm posts:lint <file>` until it reports 0 findings, then do the self-audit in `docs/writing-style.md`.

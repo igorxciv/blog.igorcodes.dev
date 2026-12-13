@@ -117,6 +117,27 @@ This post builds on [Anthropic's research on AI and coding skills](https://...).
 
 ## Diagrams
 
+Plan a visual for each article using the
+[visualization guide](../../../docs/visualization-guide.md). Prefer a static
+diagram when the reader only needs to see a relationship.
+
+### Visualization
+
+Use one substantial interaction by default. The registered `async-execution`
+scene traces the two Trio examples in “Four spaces”. The static diagram
+shows both outcomes. Explore loads the controls. Keep the takeaway in
+Markdown children for readers who skip the interaction.
+
+```mdx
+<Visualization scene="async-execution" title="The two print orders">
+
+Inside the block, `main` prints `done` before it waits. Outside, it has to wait for `job` to print `working` first.
+
+</Visualization>
+```
+
+### Static diagrams
+
 Diagrams replace ASCII art; the linter rejects ```` ```figure ```` fences in
 new posts.
 

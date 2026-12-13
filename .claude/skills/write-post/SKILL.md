@@ -10,13 +10,14 @@ rendered at runtime with the components in `mdx-components.tsx`. The work is
 done when the post states one clear argument in plain, human prose, reads
 easily on a phone, and passes every check in step 6.
 
-Three references drive the work. Read the first two in full before writing a
-word, and keep them open:
+Read these references before drafting:
 
 - [`docs/writing-style.md`](../../../docs/writing-style.md): voice, sentence
   rules, rhythm and the shape of a post. It is the authority on prose.
 - [`components.md`](components.md): every MDX reading aid and diagram, with
   syntax and per-post budgets.
+- [`docs/visualization-guide.md`](../../../docs/visualization-guide.md) covers
+  visual planning, scene design and verification.
 - [`content/posts/AGENTS.md`](../../../content/posts/AGENTS.md): frontmatter,
   sourcing, tables and images.
 
@@ -26,6 +27,11 @@ word, and keep them open:
    makes it worth discussing. For a rewrite, note what the old post argues,
    which lines sound like the author and where it repeats itself. Pick the
    example that best tests the argument. Outline only if useful.
+
+   **Plan the visual.** For every new post and substantial revision, answer
+   the five questions in the visualization guide. Choose the simplest way
+   to show the hardest relationship. Include a visual in technical articles
+   by default. Give the reason for an exception in the handoff.
 
 2. **Gather the facts.** List every figure, quote and source the post will use.
    Open each source and confirm the exact number and wording; drop what you
@@ -42,9 +48,9 @@ word, and keep them open:
    personal memory. Read the title, description and opening together and
    cut repetition. Stop when the reader has the answer.
 
-5. **Review the layout.** Start with plain Markdown. Use an optional component
-   from `components.md` only if it helps a reader do something specific.
-   Remove prose the component duplicates. A post can use no components.
+5. **Review the layout.** Place the visual beside the example, after any
+   prediction. Keep the argument readable in text alone. Check interactive
+   scenes against the visualization guide's publishing checklist.
 
 6. **Check.** Run, from the repo root:
 
@@ -63,4 +69,5 @@ word, and keep them open:
    intended at both widths.
 
 7. **Report.** Give the file path, the word count and `readingTime`, the
-   components used and where, and every fact added with its source.
+   components used and where, and every fact added with its source. Explain
+   what the visual teaches or why the post works better without one.

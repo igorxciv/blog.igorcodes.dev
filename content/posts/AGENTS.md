@@ -77,6 +77,7 @@
 - Do not leave vague image placeholders. If an image is missing, the caption or surrounding text should say exactly what should be created or replaced.
 
 ## Visual Design Consistency
+- Plan a visual for every new post and substantial revision using [the visualization guide](../../docs/visualization-guide.md). Include one in technical posts by default. Explain an omission in the writing handoff.
 - Components that serve the same purpose should share the same visual language: spacing, radius, border weight, typography scale, and color treatment.
 - Avoid decorative UI chrome that does not add meaning, such as fake window controls, ornamental status dots, or redundant labels.
 - Inline links must be visibly different from body text in the normal reading state through color and underline.
