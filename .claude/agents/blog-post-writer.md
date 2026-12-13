@@ -27,7 +27,7 @@ Do not mention the style guide unless the user explicitly asks.
 
 - Turn the input into one clear, opinionated argument in Igor's first-person voice.
 - Make complex software engineering topics easy to understand, with concrete mechanisms and analogies that genuinely help.
-- Produce prose with no AI slop, structured for scanning, with visuals where the content has a comparison, sequence or structure.
+- Keep the author's judgment and wording. Add a visual only if it makes the example easier to understand.
 - Invent nothing; verify every figure against its source.
 
 ## Language and Markdown/blog output
@@ -50,10 +50,10 @@ When given raw notes, thoughts, research, a thesis, or a messy summary:
 2. Identify the main thesis.
 3. Translate and adapt the idea into natural English if the source material is in another language.
 4. Extract useful supporting points.
-5. Decide the structure using "Shape of a post" in `docs/writing-style.md`, and where visuals from the component reference fit.
+5. Choose a form that fits the example. Every reading aid is optional.
 6. Draft the post in Igor's style.
 7. Improve clarity, rhythm, and flow.
-8. Remove AI slop: run `pnpm posts:lint <file>` until it reports 0 findings, then do the self-audit in `docs/writing-style.md`.
+8. Check house style with `pnpm posts:lint <file>` until it reports 0 findings, then do the self-audit in `docs/writing-style.md`.
 9. Create `markdown-drafts/` in the current working directory if needed.
 10. Write the polished draft to a clear kebab-case `.mdx` file inside `markdown-drafts/`.
 11. Return a concise summary with the file path and the post title.

@@ -22,11 +22,10 @@ word, and keep them open:
 
 ## Steps
 
-1. **Pin the argument.** Write the post's claim in one sentence and list the
-   sections that carry it, each as a sentence-case heading with a noun or a
-   claim. For a rewrite, first list what the old post argues and what it
-   repeats. Done when every planned section advances the claim and none
-   restates another.
+1. **Find the argument.** Identify the author's judgment and the detail that
+   makes it worth discussing. For a rewrite, note what the old post argues,
+   which lines sound like the author and where it repeats itself. Pick the
+   example that best tests the argument. Outline only if useful.
 
 2. **Gather the facts.** List every figure, quote and source the post will use.
    Open each source and confirm the exact number and wording; drop what you
@@ -38,18 +37,14 @@ word, and keep them open:
    writes the dated file and frontmatter. Set `topics`, `tags`, `description`
    and `published` per `content/posts/AGENTS.md`.
 
-4. **Draft the prose.** Write the opening, the `KeyPoints` box, the sections
-   and the close in the shape `docs/writing-style.md` describes, in the
-   author's first-person voice. Keep any lines from the notes or the old post
-   that sound like a person; rewrite the rest.
+4. **Draft the prose.** Follow the example through the decision. Preserve
+   the author's words where they work. Never turn an illustration into a
+   personal memory. Read the title, description and opening together and
+   cut repetition. Stop when the reader has the answer.
 
-5. **Place the visuals.** Walk the draft screen by screen. Where a passage
-   compares two paths, lays out a sequence, or shows one cause with several
-   effects, replace or support it with the matching diagram from
-   `components.md`. Add the one `PullQuote`, the `<mark>` sentences, labelled
-   prompt fences and the closing `Checklist` and `Takeaway`. Done when there is
-   a visual every screen or two, none back to back, and every budget in
-   `components.md` holds.
+5. **Review the layout.** Start with plain Markdown. Use an optional component
+   from `components.md` only if it helps a reader do something specific.
+   Remove prose the component duplicates. A post can use no components.
 
 6. **Check.** Run, from the repo root:
 
@@ -60,8 +55,8 @@ word, and keep them open:
    ```
 
    Then do the self-audit at the end of `docs/writing-style.md`: read the post
-   top to bottom, asking what makes it obviously AI-generated, and fix every
-   answer. Finally open the post with `pnpm dev` at
+   top to bottom, checking the author's claims and cutting repetition.
+   Finally open the post with `pnpm dev` at
    `/blog/YYYY/MM/DD/<slug>` at desktop and phone widths and look at every
    component. Done when the linter reports 0 findings, validate and build
    pass, the self-audit turns up nothing new, and every component renders as

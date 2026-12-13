@@ -123,7 +123,6 @@ export function lintPost(source: string): ProseFinding[] {
   let inFence = false;
   let pullQuotes = 0;
   let marks = 0;
-  let hasKeyPoints = false;
   let paragraph: { start: number; lines: string[] } | null = null;
   let chain: number[] = [];
 
@@ -197,9 +196,6 @@ export function lintPost(source: string): ProseFinding[] {
     if (/<PullQuote\b/.test(line)) {
       pullQuotes += 1;
     }
-    if (/<KeyPoints\b/.test(line)) {
-      hasKeyPoints = true;
-    }
     marks += line.match(/<mark>/g)?.length ?? 0;
 
     checkText(line, lineNo, add);
@@ -249,10 +245,6 @@ export function lintPost(source: string): ProseFinding[] {
       `${marks} <mark> sentences; keep ${MAX_MARKS} at most`,
     );
   }
-  if (!hasKeyPoints) {
-    add(1, "keypoints-missing", "open the post with a <KeyPoints> summary");
-  }
-
   return findings;
 }
 

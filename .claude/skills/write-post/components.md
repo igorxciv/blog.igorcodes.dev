@@ -14,21 +14,22 @@ Every MDX component a post can use, with syntax and budgets. Components live in
   No `{...}` expressions.
 - In prose, write "less than" or "under" instead of a raw `<`.
 
-## Budgets per post
+## Optional reading aids
+
+There are no minimums. Use plain prose where it reads better. Avoid repeating
+the same point in a summary, a highlight and a closing box.
 
 | Component | Budget |
 |---|---|
-| `KeyPoints` | exactly one, right after the opening |
-| `PullQuote` | one, two at most |
-| `<mark>` | three to five, never two in one paragraph |
-| Diagrams (`Compare`, `Steps`, `Hub`) | where the content has that shape; never two in a row |
-| `Checklist` + `Takeaway` | once each, in the closing section |
-
-## Reading aids
+| `KeyPoints` | once at most, when readers need a summary to navigate a long post |
+| `PullQuote` | at most two |
+| `<mark>` | at most six, never two in one paragraph |
+| Diagrams (`Compare`, `Steps`, `Hub`) | only where they clarify a relationship |
+| `Checklist` or `Takeaway` | choose one if it gives the reader something useful to take away |
 
 ### KeyPoints
 
-The post in three or four one-sentence claims. `title` defaults to "The short
+Summarize the claims a reader may need to look up. `title` defaults to "The short
 version".
 
 ```mdx
@@ -42,9 +43,8 @@ version".
 
 ### PullQuote
 
-The one line a reader would screenshot, set large; it fills in as it scrolls
-into view. One or two sentences that sharpen, rather than repeat, the paragraph
-before it.
+A sentence set large that fills in as it scrolls into view. Keep it in the
+flow of the argument and remove any duplicate from the surrounding text.
 
 ```mdx
 <PullQuote>

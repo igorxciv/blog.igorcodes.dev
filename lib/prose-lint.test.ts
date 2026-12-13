@@ -4,8 +4,8 @@ import { isTitleCase, lintPost } from "@/lib/prose-lint";
 const frontmatter = '---\ntitle: "A plain title"\ndate: "2026-01-01"\n---\n';
 const keyPoints = "<KeyPoints>\n\n- One claim.\n\n</KeyPoints>\n";
 
-function rules(body: string, withKeyPoints = true): string[] {
-  const source = `${frontmatter}${withKeyPoints ? keyPoints : ""}\n${body}`;
+function rules(body: string): string[] {
+  const source = `${frontmatter}\n${body}`;
   return lintPost(source).map((finding) => finding.rule);
 }
 
@@ -76,8 +76,13 @@ describe("lintPost", () => {
     );
   });
 
+  it("allows posts with or without a summary", () => {
+    const intro = "The next plan change took three weeks.\n";
+    expect(rules(intro)).toEqual([]);
+    expect(rules(`${intro}\n${keyPoints}`)).toEqual([]);
+  });
+
   it("enforces component budgets", () => {
-    expect(rules("Intro text here.\n", false)).toContain("keypoints-missing");
     const quotes = "<PullQuote>\n\nA line.\n\n</PullQuote>\n\n".repeat(3);
     expect(rules(quotes)).toContain("pullquote-count");
     expect(rules("<mark>One.</mark> and <mark>two.</mark>\n")).toContain(

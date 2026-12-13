@@ -1,113 +1,90 @@
 # Writing style reference
 
-The single source of truth for blog prose on this site: voice, sentence-level
-rules, and how a post is shaped for reading. The `write-post` skill
-(`.claude/skills/write-post/`) and the `blog-post-writer` agent both apply it.
-`pnpm posts:lint` checks the mechanical rules marked _(linted)_.
+This is the prose guide for Igor's blog. The `write-post` skill and the
+`blog-post-writer` agent both use it. Write in English, whatever language
+the notes came in.
 
-The bar is a post that reads like an experienced engineer explaining something
-they care about to a colleague, and never like generated content. The leading
-word for everything this file fights is **slop**: prose that could have been
-written about any topic by anyone.
+## Find the judgment worth sharing
 
-## Voice
+Write for a colleague who knows the conventional advice and might reasonably
+disagree with you. What would you do here? Which detail would change your mind?
+Look for that detail in the notes before drafting an outline.
 
-- First person, direct, opinionated. React to facts instead of listing pros and
-  cons neutrally. "Impressive, and a little unsettling" beats "impressive".
-- Concrete over abstract. Name the mechanism, the number, the file, the error.
-  If a sentence could appear unchanged in someone else's post, it says nothing;
-  cut it.
-- Keep the human bits: a dry joke, a vivid image ("a fog machine dressed up as a
-  proposal", "the error message punches you in the face a little"). One or two
-  per section is plenty.
-- Admit complexity and limits. State assumptions, mark uncertainty, and say
-  where an idea stops working.
-- Final posts are in English, whatever language the notes came in.
+"Technical debt slows delivery" gives a reader very little to argue with.
+"I'd let the engineer who knows billing best review the change and have
+someone else implement it" invites a good objection. What if the release is
+next week? Follow that objection as far as it changes the decision.
 
-## Sentences
+Keep the author's own phrasing where it carries the idea. "The sprint you ask
+for comes out of someone else's plan" earns its place because it makes you
+wonder whose plan. Follow it with the feature that slips.
 
-- Plain words: "use", "help", "many", "if", "because", "to". _(linted: utilize,
-  leverage, in order to, and similar)_
-- Active voice with a named actor: "the compiler rejects the query", not "the
-  query is rejected".
-- One idea per sentence. Split any sentence the reader has to parse twice.
-- Strong verbs over adverbs; a measured delta over "significantly".
-- Say "is" and "has" where slop says "serves as", "stands as", "boasts".
-- State the point directly. Contrast framings ("not just X but Y", "X is not Y.
-  It is Z.", "the question is not... the question is...") read as a template;
-  use one per post at most. _(linted: not just, not only)_
-- Use the natural number of items. A list of three is fine when there are
-  three things, and a tell when the third was invented to fill the slot.
-- Pick one name for a thing and repeat it; rotating synonyms reads as a
-  thesaurus.
-- Name sources. "Anthropic's study found", never "experts believe".
-- Skip filler and AI vocabulary: additionally, crucial, delve, moreover,
-  furthermore, pivotal, seamless, showcase, tapestry, testament, underscore,
-  unlock. _(linted)_
-- Skip chatbot phrases, hedging stacks ("could potentially perhaps") and
-  decorative endings ("the future looks bright").
+## Voice and evidence
 
-## Punctuation and typography
-
-- Periods and commas carry the rhythm. No em or en dashes _(linted)_, and no
-  parentheses as a substitute _(linted)_: give an aside its own sentence or work
-  it into the current one.
-- Colons only before a list, an example or a code block.
-- Straight quotes only. _(linted)_
-- Sentence case for the title and every heading. _(linted)_
-- Bold sparingly: a label in a list ("**Scope.** One sprint.") or one term
-  being defined. No emojis.
-
-## Rhythm and paragraphs
-
-- Paragraphs of two to four sentences. Mix short and long sentences inside a
-  paragraph; that is where rhythm comes from.
-- At most one deliberate one-line paragraph per section, for real emphasis.
-  Stacking them ("Nice." / "That is it." / "Same idea here.") is the most
-  visible slop tell on this blog. _(linted: three in a row)_
-- Bullets only for genuinely list-shaped content: steps, criteria, options.
-  An argument stays in prose.
+- Use "I" for a judgment the author makes or an experience they supplied.
+  Keep "I'd try" distinct from "I tried". Never invent a memory, a team,
+  dialogue from a meeting, a mistake or a result to sound personal.
+- When a story depends on a missing fact, ask for that fact. An illustrative
+  example is fine when the reasoning stands on its own. Make that clear
+  before the first number or quote and keep the details consistent.
+- Let a dry aside survive if it sounds like the author. Skip jokes added to
+  make a paragraph feel human. Read the paragraph without the joke.
+- Give a reader something to inspect. Show the line that changes the output,
+  the proposed diff or the part of the estimate you doubt. Explain the
+  mechanism before reaching for an analogy.
+- Verify figures and quotes against the original source. Link it with a
+  descriptive label beside the claim. Say what the researchers measured,
+  where their evidence ends and what you make of it. Check the headline
+  against those limits too.
 
 ## Shape of a post
 
-1. **Title.** A claim or a tension in sentence case, not a topic label.
-2. **Opening.** Two or three short paragraphs that put the core tension on the
-   table. No throat-clearing, no "In today's world".
-3. **Key points.** A `KeyPoints` box with three or four one-sentence claims.
-   _(linted: required)_
-4. **Sections.** Five to ten `##` sections with concrete headings that carry a
-   noun or a claim ("The hidden cost is skipped practice", not "Why this
-   matters"). Headings are numbered by CSS, so never number them. _(linted)_
-   Each section advances the argument and ends on its practical consequence.
-5. **Visual rhythm.** A reading aid or diagram every screen or two, where it
-   compresses a comparison, a sequence or a structure. Never two in a row,
-   never one per paragraph. Components and their budgets live in the
-   `write-post` skill's component reference.
-6. **Close.** One final section that turns the argument into action, usually a
-   `Checklist` and a short `Takeaway`. Don't restate the checklist in prose
-   afterwards.
+The page prints the title and description above the body. Read all three
+together. If the first paragraph says the same thing again, start further in.
 
-Length: 1,500 to 2,000 words of prose for an essay. `readingTime` is words
-divided by 230, rounded.
+Choose a form that suits the material. A debugging note might open with ten
+lines of code and a prediction. A proposal can stand on its own for a few
+paragraphs before you pick it apart. A short observation may need no headings
+at all. There's no target length or section count.
 
-## Facts and sources
+Use headings when a reader might want to find their way back to a particular
+part. CSS numbers them automatically. Keep lists for things a reader will
+actually work through or compare.
 
-- Invent nothing presented as real: no figures, quotes, customers or studies.
-  Illustrative scenario numbers are fine when the text frames them as an
-  example, and they stay consistent through the post.
-- Verify every figure against its source before it goes in, and attribute it
-  in the sentence. Separate what the source shows from your reading of it.
-- Link sources with descriptive labels close to the first claim that depends
-  on them (see `content/posts/AGENTS.md`).
+Start with plain Markdown. Every component in the `write-post` catalog is
+optional. If a diagram or checklist does a job better than the paragraph,
+replace the paragraph. A long reference post might warrant a summary.
+An essay can end on the last decision, a result or a question left open.
+Stop when another paragraph would repeat the point.
+
+Omit `readingTime` unless there's a reason to override the site's estimate.
+The site counts the rendered words at 225 words per minute.
+
+## Sentences and rhythm
+
+- Prefer ordinary words and specific verbs. "We tested every upgrade by
+  hand" tells the reader more than "release confidence suffered".
+- Vary sentence length. Keep related thoughts together. A short paragraph
+  can stand alone. Several in a row start to sound like a speech.
+- Cut sentences that announce the next sentence. Watch for "the real
+  question", "the uncomfortable part" and "what this means in practice".
+- Use the same name for the same thing. Avoid forced contrasts and lists
+  padded to three items.
+- Use sentence case, straight quotes and light emphasis. Prefer periods
+  and commas. Work asides into the sentence or give them their own line.
 
 ## Self-audit
 
-Before calling a post done, read it top to bottom and answer: _what makes this
-obviously AI-generated?_ Fix every answer, then ask again. Then check that the
-post:
+Read the rendered draft aloud. Where do you start skimming? Delete the second
+explanation of an idea and see if anything went missing. Check the ending
+against the opening. What can the reader now predict or decide that they
+couldn't before?
 
-- has one clear point, stated in the opening;
-- reads aloud without stumbling;
-- explains each technical idea in plain words the first time it appears;
-- sounds like a specific person with opinions;
-- leaves the reader with something to do differently.
+Check every first-person claim against the notes or earlier post. Read the
+strongest objection fairly. If a different engineer could sign the whole
+draft without changing a word, go back to the choice the author made and
+why. Don't compensate by adding slang.
+
+Run `pnpm posts:lint` for house style. It checks filler terms, punctuation,
+heading style, chains of short paragraphs and limits on emphasis. It can't
+tell whether the argument is interesting or who wrote it.
