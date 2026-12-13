@@ -136,6 +136,10 @@ Inside the block, `main` prints `done` before it waits. Outside, it has to wait 
 </Visualization>
 ```
 
+The `billing-lookup` scene in “Which feature pays for the refactor?” follows
+a price ID through separate or shared lookups. Readers can remove the ID and
+compare tests that start with an enterprise plan or a provider event.
+
 ### Static diagrams
 
 Diagrams replace ASCII art; the linter rejects ```` ```figure ```` fences in

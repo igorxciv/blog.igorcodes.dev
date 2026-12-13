@@ -6,6 +6,7 @@ import styles from "./visualization.module.css";
 
 const loaders = {
   "async-execution": () => import("./trio-player"),
+  "billing-lookup": () => import("./billing-player"),
 } satisfies Record<Scene, () => Promise<{ default: ComponentType }>>;
 
 type State = {

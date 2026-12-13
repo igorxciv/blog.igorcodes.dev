@@ -1,10 +1,12 @@
 import { type ReactNode } from "react";
+import { BillingDiagram } from "./billing-diagram";
 import { SceneLoader } from "./scene-loader";
 import { TrioDiagram } from "./trio-diagram";
 import styles from "./visualization.module.css";
 
 const previews = {
   "async-execution": TrioDiagram,
+  "billing-lookup": BillingDiagram,
 };
 
 export type Scene = keyof typeof previews;

@@ -1,0 +1,170 @@
+.settings {
+  display: grid;
+  gap: 0.375rem;
+  padding-block: 0.625rem;
+}
+
+.settings button {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings fieldset {
+  width: clamp(10.5rem, 44cqi, 14rem);
+}
+
+.key::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.5rem;
+  margin-right: 0.5rem;
+  border-top: 2px solid currentColor;
+}
+
+.diagram {
+  margin-inline: calc(-1 * var(--inset));
+  padding: 1rem clamp(0.25rem, 2cqi, 1rem);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+  font-size: clamp(0.8125rem, 3.7cqi, 1rem);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.tree,
+.tier {
+  transform-style: preserve-3d;
+}
+
+.tree {
+  transform: rotateX(18deg);
+}
+
+.tier {
+  display: flex;
+}
+
+.source,
+.lookup,
+.feature {
+  --lift: 0.375rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 4rem;
+  width: 31%;
+  margin-inline: auto;
+  background: var(--surface-raised);
+  border: 1px solid var(--faint);
+  border-radius: 0.375rem;
+  transform: translateZ(var(--lift));
+  transform-style: preserve-3d;
+}
+
+.source,
+.lookup:only-child {
+  width: max(47%, 9.5rem);
+}
+
+.tree span {
+  color: var(--muted);
+  font-size: 0.875em;
+}
+
+.lookup[data-missing="true"] {
+  border-style: dashed;
+}
+
+.lookup span {
+  font-family: var(--font-dank-mono), monospace;
+}
+
+.tree [data-covered="true"] {
+  --lift: 1.25rem;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.tree [data-covered="true"] span,
+.key {
+  color: var(--accent);
+}
+
+.source::after,
+.lookup::after,
+.feature::after {
+  content: "";
+  position: absolute;
+  inset: 100% -1px auto;
+  height: var(--lift);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  background: var(--line-strong);
+  border-radius: 0 0 0.375rem 0.375rem;
+}
+
+.tree [data-covered="true"]::after {
+  background: var(--accent-line);
+}
+
+.wires,
+.stem {
+  display: block;
+  height: 2.25rem;
+  width: 100%;
+  fill: none;
+  stroke: var(--faint);
+}
+
+.wires path {
+  vector-effect: non-scaling-stroke;
+}
+
+.stem {
+  width: 0;
+  border-left: 1px solid var(--faint);
+  margin-inline: auto;
+}
+
+.stem[data-covered="true"] {
+  border-left-width: 2px;
+}
+
+.covered {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.explanation {
+  color: var(--muted);
+  min-height: 2lh;
+}
+
+@container (width < 34rem) {
+  .explanation {
+    min-height: 3lh;
+  }
+}
+
+@container (width < 24rem) {
+  .explanation {
+    min-height: 4lh;
+  }
+}
+
+@media (forced-colors: active) {
+  .tree [data-covered="true"] {
+    outline: 2px solid Highlight;
+  }
+
+  .wires {
+    stroke: CanvasText;
+  }
+
+  .covered {
+    stroke: Highlight;
+  }
+}

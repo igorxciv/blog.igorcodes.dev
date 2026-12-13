@@ -55,6 +55,12 @@ But suppose our test sets up an account by passing in `plan: "enterprise"`. By t
 
 Now I have a much better idea of what I'd want to change. Feed a provider event with the new price ID into the test and follow it all the way to the setup screen. If that's cheap enough, I'd still take the tests. If we have to build a different fake version of the payment provider for every screen, I'd rather do the lookup once when we receive the event and let the screens ask which features the account has.
 
+<Visualization scene="billing-lookup" title="Which test catches the missing price?">
+
+Give the test an enterprise plan and it skips the lookup. Start with the provider event and the test catches the missing price ID.
+
+</Visualization>
+
 ## Who gets the ticket?
 
 There's one more reason I'd be willing to spend a little longer on this. Imagine I'm the only engineer who knows about that downgrade check. Give me the ticket and there's a good chance I'll finish it faster than anyone else. I'll also be the person you have to find the next time a downgrade goes wrong.
