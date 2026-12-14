@@ -124,8 +124,8 @@ diagram when the reader only needs to see a relationship.
 ### Visualization
 
 Use one substantial interaction by default. The registered `async-execution`
-scene traces the two Trio examples in “Four spaces”. The static diagram
-shows both outcomes. Explore loads the controls. Keep the takeaway in
+scene traces the two Trio examples in “Four spaces”. The preview shows
+both outcomes. Play in 3D loads the live scene. Keep the takeaway in
 Markdown children for readers who skip the interaction.
 
 ```mdx

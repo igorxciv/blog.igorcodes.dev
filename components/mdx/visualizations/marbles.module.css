@@ -1,0 +1,85 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  visibility: hidden;
+  color: #f4f8ff;
+  background: #101721;
+  pointer-events: none;
+  font:
+    500 clamp(0.7rem, 3cqi, 1rem) / 1.2 var(--font-wotfard),
+    sans-serif;
+}
+
+.layer:has(canvas[data-ready="true"]),
+.layer:has(video[data-ready="true"]) {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.frame {
+  width: 100%;
+  aspect-ratio: 14 / 9;
+  position: relative;
+}
+.frame canvas,
+.preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.frame span {
+  position: absolute;
+  pointer-events: none;
+  translate: -50% -50%;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #101721;
+}
+
+.legend {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  height: 2rem;
+  font-size: 0.875rem;
+}
+
+.legend span::before {
+  display: inline-block;
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-inline-end: 0.35rem;
+  border-radius: 50%;
+  background: #19e1f9;
+}
+.legend span + span::before {
+  background: #ffac32;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer:has(video[data-ready="true"]) {
+    visibility: hidden;
+  }
+}
+@media (forced-colors: active), print {
+  .layer:has(video),
+  .layer:has(canvas) {
+    display: none;
+  }
+}
+
+.frame small {
+  font-size: inherit;
+}
+
+@container (width < 24rem) {
+  .frame small {
+    display: none;
+  }
+}

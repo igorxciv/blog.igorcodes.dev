@@ -1,16 +1,19 @@
 import { type ReactNode } from "react";
 import { type Placement, trioTrace } from "@/lib/trio-trace";
+import { MarbleStage } from "./marble-stage";
 import styles from "./visualization.module.css";
 
 export function TrioDiagram({
   placement = "inside",
   step,
   selector,
+  live,
   controls,
 }: {
   placement?: Placement;
   step?: number;
   selector?: ReactNode;
+  live?: ReactNode;
   controls?: ReactNode;
 }) {
   const { steps, current, nurseryEnd, output } = trioTrace(placement, step);
@@ -56,6 +59,7 @@ export function TrioDiagram({
             </div>
           ))}
         </div>
+        <MarbleStage board={{ kind: "trio", placement }} live={live} />
       </div>
       <div className={styles.readout} aria-live="polite" aria-atomic="true">
         <div className={styles.row}>
@@ -70,7 +74,7 @@ export function TrioDiagram({
         )}
         <div className={styles.details}>
           {step === undefined ? (
-            "Read down the tracks. The dashed line marks the nursery."
+            "The nursery waits for the queued job before closing."
           ) : (
             <>
               {step}/{steps.length} ·{" "}

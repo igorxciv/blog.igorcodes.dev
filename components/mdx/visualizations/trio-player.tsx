@@ -1,58 +1,25 @@
-import { useEffect, useRef, useState } from "react";
-import { type Placement, sequences } from "@/lib/trio-trace";
+import { useMemo, useState } from "react";
+import { useMarblePlayer } from "@/hooks/useMarblePlayer";
+import { type Placement } from "@/lib/trio-trace";
 import { TrioDiagram } from "./trio-diagram";
 import styles from "./visualization.module.css";
 
 export default function TrioPlayer() {
   const [placement, setPlacement] = useState<Placement>("inside");
-  const [step, setStep] = useState(0);
-  const [running, setRunning] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const finished = step === sequences[placement].length;
-  const playing = running && !finished;
-
-  useEffect(() => {
-    if (!playing || !root.current) {
-      return;
-    }
-    const pauseWhenHidden = () => {
-      if (document.hidden) {
-        setRunning(false);
-      }
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) {
-        setRunning(false);
-      }
-    });
-    observer.observe(root.current);
-    document.addEventListener("visibilitychange", pauseWhenHidden);
-    return () => {
-      document.removeEventListener("visibilitychange", pauseWhenHidden);
-      observer.disconnect();
-    };
-  }, [playing]);
-
-  useEffect(() => {
-    if (!playing) {
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      setStep(step + 1);
-    }, 2000);
-    return () => window.clearTimeout(timer);
-  }, [playing, step]);
-
-  function advance(play: boolean) {
-    setRunning(play);
-    setStep(finished ? 1 : step + 1);
-  }
-
+  const board = useMemo(
+    () => ({ kind: "trio" as const, placement }),
+    [placement],
+  );
+  const player = useMarblePlayer(board);
   return (
-    <div ref={root}>
+    <>
+      {player.unavailable && (
+        <div role="status">3D unavailable. Follow the steps below.</div>
+      )}
       <TrioDiagram
+        live={player.live}
         placement={placement}
-        step={step}
+        step={player.step}
         selector={
           <fieldset className={styles.buttons}>
             <legend className="sr-only">
@@ -63,13 +30,7 @@ export default function TrioPlayer() {
                 key={option}
                 type="button"
                 aria-pressed={placement === option}
-                onClick={() => {
-                  if (placement !== option) {
-                    setRunning(false);
-                    setStep(0);
-                    setPlacement(option);
-                  }
-                }}
+                onClick={() => setPlacement(option)}
               >
                 {option === "inside" ? "Inside" : "Outside"}
               </button>
@@ -78,27 +39,18 @@ export default function TrioPlayer() {
         }
         controls={
           <div className={styles.buttons}>
-            <button
-              type="button"
-              onClick={() => (playing ? setRunning(false) : advance(true))}
-            >
-              {finished ? "Replay" : running ? "Pause" : "Run"}
+            <button type="button" onClick={player.toggle}>
+              {player.playing ? "Pause" : player.step === 4 ? "Replay" : "Run"}
             </button>
-            <button type="button" onClick={() => advance(false)}>
+            <button type="button" onClick={player.next}>
               Step
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setStep(0);
-                setRunning(false);
-              }}
-            >
+            <button type="button" onClick={player.reset}>
               Reset
             </button>
           </div>
         }
       />
-    </div>
+    </>
   );
 }

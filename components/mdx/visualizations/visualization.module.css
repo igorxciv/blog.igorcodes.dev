@@ -57,13 +57,14 @@
 }
 
 .heading button {
-  min-width: 5.75rem;
+  min-width: 6.5rem;
 }
 
 .stage {
+  position: relative;
   display: grid;
   place-items: center;
-  height: clamp(19rem, 58cqi, 23rem);
+  height: max(19rem, 64.3cqi + 2rem);
   margin-inline: calc(-1 * var(--inset));
   background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
   background-size: 1rem 1rem;

@@ -5,6 +5,7 @@ import {
   initialBillingScenario,
 } from "@/lib/billing-lookup";
 import styles from "./billing.module.css";
+import { MarbleStage } from "./marble-stage";
 import shared from "./visualization.module.css";
 
 const features = [
@@ -46,10 +47,12 @@ function Connections({
 
 export function BillingDiagram({
   scenario = initialBillingScenario,
+  live,
   controls,
   reset,
 }: {
   scenario?: BillingScenario;
+  live?: ReactNode;
   controls?: ReactNode;
   reset?: ReactNode;
 }) {
@@ -122,6 +125,7 @@ export function BillingDiagram({
             ))}
           </div>
         </div>
+        <MarbleStage board={{ kind: "billing", scenario }} live={live} />
       </div>
       <div className={shared.readout}>
         <div aria-live="polite" aria-atomic="true">

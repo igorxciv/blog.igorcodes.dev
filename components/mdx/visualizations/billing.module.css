@@ -23,6 +23,10 @@
 }
 
 .diagram {
+  position: relative;
+  min-height: max(18.5rem, 64.3cqi + 2rem);
+  display: grid;
+  align-items: center;
   margin-inline: calc(-1 * var(--inset));
   padding: 1rem clamp(0.25rem, 2cqi, 1rem);
   background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);

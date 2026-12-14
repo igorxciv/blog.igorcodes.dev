@@ -65,7 +65,7 @@ export class SceneLoader extends Component<
                 ? "Retry"
                 : Player
                   ? "Close"
-                  : "Explore"}
+                  : "Play in 3D"}
           </button>
         </div>
         {failed && (

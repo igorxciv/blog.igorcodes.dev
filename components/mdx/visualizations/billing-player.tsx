@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useMarblePlayer } from "@/hooks/useMarblePlayer";
 import {
   type BillingScenario,
   initialBillingScenario,
@@ -17,36 +18,56 @@ export default function BillingPlayer() {
     initialBillingScenario,
   );
 
+  const board = useMemo(
+    () => ({ kind: "billing" as const, scenario }),
+    [scenario],
+  );
+  const player = useMarblePlayer(board);
   return (
-    <BillingDiagram
-      scenario={scenario}
-      controls={settings.map(({ key, label, options }) => (
-        <div key={key} className={styles.row}>
-          <span>{label}</span>
-          <fieldset className={styles.buttons}>
-            <legend className="sr-only">{label}</legend>
-            {options.map((option) => (
-              <button
-                type="button"
-                key={option}
-                aria-pressed={scenario[key] === option}
-                onClick={() => setScenario({ ...scenario, [key]: option })}
-              >
-                {option[0]?.toUpperCase()}
-                {option.slice(1)}
-              </button>
-            ))}
-          </fieldset>
+    <>
+      {player.unavailable && (
+        <div role="status">
+          3D unavailable. The diagram still responds to the controls.
         </div>
-      ))}
-      reset={
-        <button
-          type="button"
-          onClick={() => setScenario(initialBillingScenario)}
-        >
-          Reset
-        </button>
-      }
-    />
+      )}
+      <BillingDiagram
+        live={player.live}
+        scenario={scenario}
+        controls={settings.map(({ key, label, options }) => (
+          <div key={key} className={styles.row}>
+            <span>{label}</span>
+            <fieldset className={styles.buttons}>
+              <legend className="sr-only">{label}</legend>
+              {options.map((option) => (
+                <button
+                  type="button"
+                  key={option}
+                  aria-pressed={scenario[key] === option}
+                  onClick={() => setScenario({ ...scenario, [key]: option })}
+                >
+                  {option[0]?.toUpperCase()}
+                  {option.slice(1)}
+                </button>
+              ))}
+            </fieldset>
+          </div>
+        ))}
+        reset={
+          <div className={styles.buttons}>
+            {!player.unavailable && (
+              <button type="button" onClick={player.toggle}>
+                {player.playing ? "Pause" : "Replay"}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setScenario({ ...initialBillingScenario })}
+            >
+              Reset
+            </button>
+          </div>
+        }
+      />
+    </>
   );
 }

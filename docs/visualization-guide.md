@@ -29,9 +29,9 @@ showing the result, including in the preview. Aim for one substantial
 interaction per article. A second needs its own learning goal.
 
 In “Four spaces”, the reader first guesses which line prints. The diagram
-then numbers the operations on two tracks. The active operation lifts and
-the dashed nursery boundary shows where the wait happens. Moving the print
-outside changes the order. This trace covers the two snippets in the post.
+then shows two tracks. The job waits behind a gate until the main task
+reaches the nursery exit. Moving the print outside changes the order.
+This trace covers the two snippets in the post.
 It makes no claim about the ordering of multiple child tasks.
 
 ## Authoring
@@ -56,14 +56,21 @@ Inside the block, `main` prints `done` before it waits. Outside, it has to wait 
   dynamic import in `scene-loader.tsx`. The player is a default export.
   Keep the preview independent of that import. Test the model in `lib/`
   against the examples in the post.
-- Use the blog's type, surfaces, borders and single accent. Label the
-  important steps and states in words. Keep the page still until the
-  reader acts. Honor reduced motion and forced colors. Support keyboard
+- Use the blog's type, surfaces and borders. Use consistent colors to
+  distinguish participants and label the important steps and states in
+  words. Honor reduced motion and forced colors. Support keyboard
   and touch without trapping scroll or requiring a drag.
-- Keep the preview under 50 KB and reserve the same space for the player.
-  Load zero bytes of interactive scene code, models or graphics libraries
-  before Explore. Scrolling past the figure must never start a download of
-  those resources. Prefer HTML, SVG or CSS when they can express the idea.
+- Keep the preview asset under 50 KB and reserve the same space for the
+  player. A silent demonstration under five seconds can play once in view.
+  Keep a readable diagram for blocked media, reduced motion and no JavaScript.
+  Defer all interactive scene code, models and graphics libraries until
+  the reader chooses Play in 3D.
+- For the two marble boards, keep the preview and live player in sync.
+  Render the default scenario with `createBoard` in `marble-board.ts`
+  at 840 by 540, sampling `draw` at 20 fps with no camera turn. Encode
+  the Trio and billing clips (94 and 62 frames respectively) as silent
+  672 by 432 H.264 MP4 files under `public/images/posts/visualizations/`.
+  The page adds labels and the legend to both versions.
 - Render only on changes. Pause playback when the figure leaves the viewport
   or the tab is hidden. Release timers, observers and any graphics resources
   on close or unmount. Keep a useful preview and caption on failure.
@@ -74,7 +81,7 @@ Inside the block, `main` prints `done` before it waits. Outside, it has to wait 
    `pnpm build`. Serve the build with `pnpm start`. Confirm the generated
    article contains the latest caption.
 2. On a cold load, compare network requests before scrolling, at the preview
-   and after Explore. Record the preview size and the deferred asset sizes.
+   and after Play in 3D. Record the preview size and the deferred asset sizes.
    Check another article that has no scene. Verify that the following
    paragraph stays put through loading and activation.
 3. Check phone and desktop widths, both themes, keyboard focus, reduced
